@@ -79,11 +79,7 @@ step_m.ModelBassPca_func <- function(obj, ...) {
 
 #' @export
 discrep_sample.ModelBassPca_func <- function(obj, yobs, pred, cov, itemp, wt = NULL, ...) {
-  inv = weight_inv(cov$inv, wt)
-  S = diag(obj$nd) / obj$discrep_tau + t(obj$D) %*% inv %*% obj$D
-  m = t(obj$D) %*% inv %*% (yobs - pred)
-  discrep_vars = chol_sample(solve(S) %*% m, S / itemp)
-  discrep_vars
+  gauss_discrep_sample(obj, yobs, pred, weight_inv(cov$inv, wt), itemp)
 }
 
 

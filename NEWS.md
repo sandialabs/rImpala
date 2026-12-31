@@ -20,6 +20,12 @@ Ports lanl/impala#69 and #71 from python impala.
   previously tempered the normal density of occupied clusters and the theta0 /
   Sigma0 updates but not empty clusters, memberships or the hyperpriors, so the
   chains had no common target and swaps biased the cold chain
+* fix: the discrepancy update for `ModelBassPca_func()`, `ModelmvBayes_GP()`,
+  `ModelmvBayes_elastic()` and `ModelmvBayes_elastic_GP()` drew the coefficients
+  with the posterior precision matrix in place of the covariance, so they were
+  far too dispersed whenever the data were informative. `calibPool()` runs of
+  these models with a discrepancy basis `D` should be repeated. The same update
+  for `ModelmvBayes()` stopped with "non-conformable arguments"
 * port the material strength physics models from python impala:
   `MaterialModel()` with PTW, Johnson-Cook, Steinberg-Guinan and constant flow
   stress plus specific heat, density, melt temperature and shear modulus
