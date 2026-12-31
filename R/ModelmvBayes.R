@@ -104,12 +104,7 @@ step_m.ModelmvBayes <- function(obj, ...) {
 
 #' @export
 discrep_sample.ModelmvBayes <- function(obj, yobs, pred, cov, itemp, ...) {
-  S <- solve(
-    diag(obj$nd) / obj$discrep_tau + t(obj$D) %*% cov$inv %*% obj$D
-  )
-  m <- t(obj$D) %*% cov$inv %*% t(yobs - pred)
-  discrep_vars <- chol_sample(S %*% m, S / itemp)
-  discrep_vars
+  gauss_discrep_sample(obj, yobs, pred, cov$inv, itemp)
 }
 
 

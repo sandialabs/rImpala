@@ -24,6 +24,19 @@ mv_lik_cov_inv <- function(obj, s2vec, inds = NULL) {
 }
 
 
+# Gibbs draw of the discrepancy coefficients, N(P^-1 m, P^-1 / itemp), where
+# P = I / discrep_tau + D' inv D is the posterior *precision* and
+# m = D' inv (yobs - pred). chol_sample() takes a covariance, so P has to be
+# inverted first. yobs and pred may be vectors or one-row matrices.
+gauss_discrep_sample <- function(obj, yobs, pred, inv, itemp) {
+  DtInv = t(obj$D) %*% inv
+  P = diag(obj$nd) / obj$discrep_tau + DtInv %*% obj$D
+  S = chol2inv(chol(P))
+  m = DtInv %*% (c(yobs) - c(pred))
+  as.numeric(chol_sample(S %*% m, S / itemp))
+}
+
+
 # W^(1/2) %*% inv %*% W^(1/2) for a vector of observation weights.
 weight_inv <- function(inv, wt) {
   if (is.null(wt)) {
